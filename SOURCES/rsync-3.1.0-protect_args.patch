@@ -20,3 +20,13 @@
  	if (!(arg = strdup(arg)))
  		out_of_memory("glob_expand_module");
  
+--- rsync-3.0.9.orig/t_unsafe.c
++++ rsync-3.0.9/t_unsafe.c
+@@ -28,6 +28,7 @@ int am_root = 0;
+ int read_only = 0;
+ int list_only = 0;
+ int verbose = 0;
++int protect_args = 0;
+ int preserve_perms = 0;
+ int preserve_executability = 0;
+ 

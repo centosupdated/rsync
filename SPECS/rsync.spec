@@ -1,3 +1,4 @@
+%global _hardened_build 1
 %define isprerelease 0
 
 %if %isprerelease
@@ -7,7 +8,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.0.9
-Release: 11%{?prerelease}%{?dist}
+Release: 15%{?prerelease}%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -27,6 +28,7 @@ License: GPLv3+
 Patch0: rsync-3.0.10-lose-track.patch
 Patch1: rsync-man.patch
 Patch2: rsync-3.1.0-protect_args.patch
+Patch3: rsync-3.0.6-iconv-logging.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -60,6 +62,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch0 -p1 -b .lose-track
 %patch1 -p1 -b .man
 %patch2 -p1 -b .protect_args
+%patch3 -p1 -b .iconv-logging
 
 %build
 rm -fr autom4te.cache
@@ -105,6 +108,20 @@ rm -rf $RPM_BUILD_ROOT
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Tue Feb 11 2014 Pavel Šimerda <psimerda@redhat.com> - 3.0.9-15
+- Resolves: #1032637 - rsync unit tests cannot be compiled
+- switch to hardened build
+
+* Tue Jan 28 2014 Pavel Šimerda <psimerda@redhat.com> - 3.0.9-14
+- Resolves: #1052814 - rsync command is terminated with SIGSEGV
+- Resolves: #1052814 - add missing patch file
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.0.9-13
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.0.9-12
+- Mass rebuild 2013-12-27
+
 * Fri Jun 28 2013 Michal Luscon <mluscon@redhat.com> - 3.0.9-11
 - Add BuildRequires: systemd-units
 
