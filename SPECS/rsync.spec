@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 4%{?dist}
+Release: 6%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -28,6 +28,8 @@ Provides: bundled(zlib) = 1.2.8
 License: GPLv3+
 
 Patch0: rsync-man.patch
+Patch1: rsync-3.0.6-iconv-logging.patch
+Patch2: rsync-3.1.3-covscan.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -66,6 +68,8 @@ patch -p1 -i patches/xattrs.diff
 patch -p1 -i patches/copy-devices.diff
 
 %patch0 -p1 -b .man
+%patch1 -p1 -b .iconv
+%patch2 -p1 -b .covscan
 
 %build
 
@@ -113,6 +117,12 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Tue Apr 16 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.3-6
+- Resolves: #1602683 - Please review important issues found by covscan
+
+* Tue Apr 16 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.3-5
+- Resolves: #1656761 - [FJ8.0 Bug]: [REG] The rsync command is terminated with SIGSEGV
+
 * Wed Oct 03 2018 Michal Ruprich <mruprich@redhat.com> - 3.1.3-4
 - Resolves: #1635631 - Remove --noatime option from rsync
   Cleaning spec file
