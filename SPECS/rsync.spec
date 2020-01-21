@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 6%{?dist}
+Release: 7%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -30,6 +30,7 @@ License: GPLv3+
 Patch0: rsync-man.patch
 Patch1: rsync-3.0.6-iconv-logging.patch
 Patch2: rsync-3.1.3-covscan.patch
+Patch3: rsync-3.1.2-remove-symlinks.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -70,6 +71,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch0 -p1 -b .man
 %patch1 -p1 -b .iconv
 %patch2 -p1 -b .covscan
+%patch3 -p1 -b .symlinks
 
 %build
 
@@ -117,6 +119,9 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Tue Oct 29 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.3-7
+- Resolves: #1693162 - remove-source-files fails with symlinks
+
 * Tue Apr 16 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.3-6
 - Resolves: #1602683 - Please review important issues found by covscan
 
