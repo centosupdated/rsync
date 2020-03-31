@@ -8,7 +8,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.2
-Release: 6%{?prerelease}%{?dist}.1
+Release: 10%{?prerelease}%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -31,6 +31,9 @@ Patch1: rsync-man.patch
 Patch3: rsync-3.0.6-iconv-logging.patch
 Patch4: rsync-3.1.2-zlib.patch
 Patch5: rsync-3.1.2-remove-symlinks.patch
+Patch6: rsync-3.1.2-verbose.patch
+Patch7: rsync-3.1.2-nfs-xattrs.patch
+Patch8: rsync-3.1.2-nanoseconds.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -64,6 +67,9 @@ patch -p1 -i patches/copy-devices.diff
 %patch3 -p1 -b .iconv-logging
 %patch4 -p1 -b .zlib
 %patch5 -p1 -b .symlinks
+%patch6 -p1 -b .verbose
+%patch7 -p1 -b .nfs-xattrs
+%patch8 -p1 -b .nanoseconds
 
 %build
 rm -fr autom4te.cache
@@ -115,8 +121,17 @@ rm -rf $RPM_BUILD_ROOT
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
-* Wed Mar 27 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-6.1
-- Resolves: #1693108 - remove-source-files fails with symlinks
+* Fri Aug 23 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-10
+- Resolves: #1672779 - Rsync bug resets modification time of every destination file that has not changed
+
+* Mon Jul 22 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-9
+- Resolves: #1633850 - rsync is unable to preserve NFS v4 ACLs via extended attributes
+
+* Sun Jul 21 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-8
+- Resolves: #1566149 - rsync without --verbose still writes "(new) backup_dir is ..." to STDOUT
+
+* Tue Mar 26 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-7
+- Resolves: #1690786 - remove-source-files fails with symlinks
 
 * Mon Aug 20 2018 Michal Ruprich <mruprich@redhat.com> - 3.1.2-6
 - Related: #1615799 - reverting changes made in RHEL-7.6
