@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 8%{?dist}
+Release: 9%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -121,6 +121,9 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Mon Aug 24 2020 Michal Ruprich <michalruprich@gmail.com> - 3.1.3-9
+- Resolves: #1667436 - rsyncd.service fails to start at boot if address is configured
+
 * Wed Jun 10 2020 Michal Ruprich <michalruprich@gmail.com> - 3.1.3-8
 - Resolves: #1775561 - rsync 3.1.2 hangs when run with -vvv to sync a large repository
 
