@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 9%{?dist}
+Release: 12%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -32,6 +32,9 @@ Patch1: rsync-3.0.6-iconv-logging.patch
 Patch2: rsync-3.1.3-covscan.patch
 Patch3: rsync-3.1.2-remove-symlinks.patch
 Patch4: rsync-3.1.2-vvv-hang.patch
+Patch5: rsync-3.1.3-ignore-missing.patch
+Patch6: rsync-3.1.3-append-check.patch
+Patch7: rsync-3.1.3-skip-compress.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -74,9 +77,11 @@ patch -p1 -i patches/copy-devices.diff
 %patch2 -p1 -b .covscan
 %patch3 -p1 -b .symlinks
 %patch4 -p1 -b .vvv
+%patch5 -p1 -b .missing
+%patch6 -p1 -b .append
+%patch7 -p1 -b .skip-compress
 
 %build
-
 %configure
 # --with-included-zlib=no temporary disabled because of #1043965
 
@@ -121,10 +126,19 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
-* Mon Aug 24 2020 Michal Ruprich <michalruprich@gmail.com> - 3.1.3-9
+* Fri Dec 18 2020 Michal Ruprich <mruprich@redhat.com> - 3.1.3-12
+- Resolves: #1816528 - Defaults for --skip-compress are not working, everything is being compressed
+
+* Thu Nov 05 2020 Tomas Korbar <tkorbar@redhat.com> - 3.1.3-11
+- Resolves: #1855981 - rsync segfaults in --append mode
+
+* Thu Nov 05 2020 Tomas Korbar <tkorbar@redhat.com> - 3.1.3-10
+- Resolves: #1727093 - rsync: "ABORTING due to invalid path from sender"
+
+* Mon Aug 24 2020 Michal Ruprich <mruprich@redhat.com> - 3.1.3-9
 - Resolves: #1667436 - rsyncd.service fails to start at boot if address is configured
 
-* Wed Jun 10 2020 Michal Ruprich <michalruprich@gmail.com> - 3.1.3-8
+* Wed Jun 10 2020 Michal Ruprich <mruprich@redhat.com> - 3.1.3-8
 - Resolves: #1775561 - rsync 3.1.2 hangs when run with -vvv to sync a large repository
 
 * Tue Oct 29 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.3-7
