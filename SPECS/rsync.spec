@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 12%{?dist}
+Release: 14%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -35,6 +35,7 @@ Patch4: rsync-3.1.2-vvv-hang.patch
 Patch5: rsync-3.1.3-ignore-missing.patch
 Patch6: rsync-3.1.3-append-check.patch
 Patch7: rsync-3.1.3-skip-compress.patch
+Patch8: rsync-3.1.3-xattr.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -80,6 +81,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch5 -p1 -b .missing
 %patch6 -p1 -b .append
 %patch7 -p1 -b .skip-compress
+%patch8 -p1 -b .xattr
 
 %build
 %configure
@@ -126,6 +128,12 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Mon Oct 11 2021 Michal Ruprich <mruprich@redhat.com> - 3.1.3-14
+- Related: #1907443 - Adding fmf plans to run tests with tmt
+
+* Mon Sep 27 2021 Tomas Korbar <tkorbar@redhat.com> - 3.1.3-13
+- Resolves: #1907443 - Read-only files that have changed xattrs fail to allow xattr changes
+
 * Fri Dec 18 2020 Michal Ruprich <mruprich@redhat.com> - 3.1.3-12
 - Resolves: #1816528 - Defaults for --skip-compress are not working, everything is being compressed
 
