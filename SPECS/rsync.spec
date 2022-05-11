@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 14%{?dist}
+Release: 14%{?dist}.2
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -36,6 +36,7 @@ Patch5: rsync-3.1.3-ignore-missing.patch
 Patch6: rsync-3.1.3-append-check.patch
 Patch7: rsync-3.1.3-skip-compress.patch
 Patch8: rsync-3.1.3-xattr.patch
+Patch9: rsync-3.1.3-cve-2018-25032.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -82,6 +83,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch6 -p1 -b .append
 %patch7 -p1 -b .skip-compress
 %patch8 -p1 -b .xattr
+%patch9 -p1 -b .cve-2018-25032
 
 %build
 %configure
@@ -128,6 +130,12 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Wed Apr 20 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.3-14.2
+- Related: #2074783 - Needed to bump this to rebuild correctly
+
+* Wed Apr 13 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.3-14.1
+- Resolves: #2074783 - A flaw in zlib-1.2.11 when compressing (not decompressing!) certain inputs
+
 * Mon Oct 11 2021 Michal Ruprich <mruprich@redhat.com> - 3.1.3-14
 - Related: #1907443 - Adding fmf plans to run tests with tmt
 
