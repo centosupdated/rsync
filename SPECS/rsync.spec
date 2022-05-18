@@ -10,7 +10,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.2.3
-Release: 9%{?dist}
+Release: 9%{?dist}.1
 URL: https://rsync.samba.org/
 
 Source0: https://download.samba.org/pub/rsync/src/rsync-%{version}%{?prerelease}.tar.gz
@@ -35,6 +35,7 @@ Patch0: rsync-3.2.2-ssl-verify-hostname.patch
 Patch1: rsync-3.2.2-runtests.patch
 Patch2: rsync-3.2.3-lchmod.patch
 Patch3: rsync-3.2.3-append-mode.patch
+Patch4: rsync-3.2.3-cve-2018-25032.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -72,6 +73,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch1 -p1 -b .runtests
 %patch2 -p1 -b .lchmod
 %patch3 -p1 -b .append-mode
+%patch4 -p1 -b .cve-2018-25032
 
 %build
 %configure --disable-xxhash
@@ -118,6 +120,9 @@ install -D -m644 %{SOURCE6} $RPM_BUILD_ROOT/%{_unitdir}/rsyncd@.service
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Thu Apr 21 2022 Michal Ruprich <mruprich@redhat.com> - 3.2.3-9.1
+- Resolves: #2074784 - A flaw found in zlib v1.2.2.2 through zlib v1.2.11 when compressing certain inputs
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 3.2.3-9
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
