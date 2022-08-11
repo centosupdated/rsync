@@ -9,7 +9,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.3
-Release: 16%{?dist}
+Release: 17%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -37,6 +37,7 @@ Patch6: rsync-3.1.3-append-check.patch
 Patch7: rsync-3.1.3-skip-compress.patch
 Patch8: rsync-3.1.3-xattr.patch
 Patch9: rsync-3.1.3-cve-2018-25032.patch
+Patch10: rsync-3.1.3-sparse-block.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -74,9 +75,6 @@ patch -p1 -i patches/xattrs.diff
 #Enable --copy-devices parameter
 patch -p1 -i patches/copy-devices.diff
 
-#Enable --sparse-block option
-patch -p1 -i patches/sparse-block.diff
-
 %patch0 -p1 -b .man
 %patch1 -p1 -b .iconv
 %patch2 -p1 -b .covscan
@@ -87,6 +85,7 @@ patch -p1 -i patches/sparse-block.diff
 %patch7 -p1 -b .skip-compress
 %patch8 -p1 -b .xattr
 %patch9 -p1 -b .cve-2018-25032
+%patch10 -p1 -b .spars-block
 
 %build
 %configure
@@ -133,6 +132,9 @@ chmod -x support/*
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Mon Aug 08 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.3-17
+- Related: #2043753 - New option should not be sent to the server every time
+
 * Thu Jul 28 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.3-16
 - Resolves: #2043753 - [RFE] Improve defaults for sparse file buffering
 
