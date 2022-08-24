@@ -8,7 +8,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.2
-Release: 10%{?prerelease}%{?dist}
+Release: 11%{?prerelease}%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -34,6 +34,7 @@ Patch5: rsync-3.1.2-remove-symlinks.patch
 Patch6: rsync-3.1.2-verbose.patch
 Patch7: rsync-3.1.2-nfs-xattrs.patch
 Patch8: rsync-3.1.2-nanoseconds.patch
+Patch9: rsync-3.1.2-cve-2022-29154.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -70,6 +71,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch6 -p1 -b .verbose
 %patch7 -p1 -b .nfs-xattrs
 %patch8 -p1 -b .nanoseconds
+%patch9 -p1 -b .cve-2022-20154
 
 %build
 rm -fr autom4te.cache
@@ -121,6 +123,9 @@ rm -rf $RPM_BUILD_ROOT
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Tue Aug 16 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.2-11
+- Resolves: #2111170 - remote arbitrary files write inside the directories of connecting peers
+
 * Fri Aug 23 2019 Michal Ruprich <mruprich@redhat.com> - 3.1.2-10
 - Resolves: #1672779 - Rsync bug resets modification time of every destination file that has not changed
 
