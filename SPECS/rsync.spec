@@ -8,7 +8,7 @@
 Summary: A program for synchronizing files over a network
 Name: rsync
 Version: 3.1.2
-Release: 11%{?prerelease}%{?dist}
+Release: 12%{?prerelease}%{?dist}
 Group: Applications/Internet
 URL: http://rsync.samba.org/
 
@@ -35,6 +35,7 @@ Patch6: rsync-3.1.2-verbose.patch
 Patch7: rsync-3.1.2-nfs-xattrs.patch
 Patch8: rsync-3.1.2-nanoseconds.patch
 Patch9: rsync-3.1.2-cve-2022-29154.patch
+Patch10: rsync-3.1.2-filtering-rules.patch
 
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
@@ -72,6 +73,7 @@ patch -p1 -i patches/copy-devices.diff
 %patch7 -p1 -b .nfs-xattrs
 %patch8 -p1 -b .nanoseconds
 %patch9 -p1 -b .cve-2022-20154
+%patch10 -p1 -b .filtering-rules
 
 %build
 rm -fr autom4te.cache
@@ -123,6 +125,9 @@ rm -rf $RPM_BUILD_ROOT
 %systemd_postun_with_restart rsyncd.service
 
 %changelog
+* Tue Nov 08 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.2-12
+- Resolves: #2123815 - rsync error: protocol incompatibility when using rsync-3.1.2-11.el7_9
+
 * Tue Aug 16 2022 Michal Ruprich <mruprich@redhat.com> - 3.1.2-11
 - Resolves: #2111170 - remote arbitrary files write inside the directories of connecting peers
 
